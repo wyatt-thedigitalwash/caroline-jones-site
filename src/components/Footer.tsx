@@ -63,6 +63,16 @@ const socials = [
       </svg>
     ),
   },
+  {
+    label: "X",
+    href: "https://x.com/carolinejones",
+    icon: (
+      <svg {...iconProps} aria-hidden="true">
+        <path d="M4 4l11.733 16h4.267L8.267 4z" />
+        <path d="M4 20l6.768-6.768m2.46-2.46l6.772-6.772" />
+      </svg>
+    ),
+  },
 ];
 
 export default function Footer() {

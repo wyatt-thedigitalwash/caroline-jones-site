@@ -57,6 +57,7 @@ const jsonLd = {
     "https://www.instagram.com/carolinejones",
     "https://www.tiktok.com/@carolinejonesmusic",
     "https://www.youtube.com/channel/UCB8e-AfK22U3VvLlwBqqXKA",
+    "https://x.com/carolinejones",
   ],
   image: `${siteUrl}/og-image.png`,
 };

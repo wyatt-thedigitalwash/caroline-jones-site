@@ -69,6 +69,7 @@ Nav items: Music | Videos | Shop | About | Subscribe
 - Instagram: https://www.instagram.com/carolinejones
 - TikTok: https://www.tiktok.com/@carolinejonesmusic
 - YouTube: https://www.youtube.com/channel/UCB8e-AfK22U3VvLlwBqqXKA
+- X: https://x.com/carolinejones
 
 ---
 

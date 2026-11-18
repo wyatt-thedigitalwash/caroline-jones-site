@@ -8,6 +8,7 @@
 // left out: they fire without JavaScript, so they could never honour consent.
 
 import type { Consent } from "./consent";
+import { setGoogleConsentMode } from "./privacy";
 
 const GOOGLE_ADS_ID = "AW-17574539899";
 const META_PIXEL_ID = "2958011011058625";
@@ -132,6 +133,9 @@ function loadAdvertising() {
 
 /** Inject scripts for every category the user has consented to. Additive only. */
 export function applyConsent(consent: Consent) {
+  // Consent Mode first, so every Google tag below honours the exact choice
+  // (e.g. no Google Signals ad data on an analytics-only or GPC visit).
+  setGoogleConsentMode(consent);
   if (consent.advertising) loadAdvertising();
   // Analytics, Functional and Social have no active third-party scripts on
   // this site yet; they are reserved so the choice is recorded for future use.

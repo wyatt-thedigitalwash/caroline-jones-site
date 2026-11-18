@@ -29,7 +29,7 @@ export default function Videos() {
           {videos.map((video) => (
             <div key={video.id} className="relative w-full aspect-video">
               <iframe
-                src={`https://www.youtube.com/embed/${video.id}`}
+                src={`https://www.youtube-nocookie.com/embed/${video.id}`}
                 title={video.title}
                 loading="lazy"
                 allowFullScreen

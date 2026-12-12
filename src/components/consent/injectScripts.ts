@@ -9,6 +9,10 @@
 
 import type { Consent } from "./consent";
 import { setGoogleConsentMode } from "./privacy";
+import { applySiteAnalytics } from "./siteAnalytics";
+
+// GA4 measurement ID for this site's traffic dashboard (Analytics category).
+const SITE_GA4 = "G-MNCV0GHVXS";
 
 const GOOGLE_ADS_ID = "AW-17574539899";
 const META_PIXEL_ID = "2958011011058625";
@@ -137,6 +141,9 @@ export function applyConsent(consent: Consent) {
   // (e.g. no Google Signals ad data on an analytics-only or GPC visit).
   setGoogleConsentMode(consent);
   if (consent.advertising) loadAdvertising();
+  // The site's GA4 traffic tag. Last, so it restates the visitor's full choice
+  // after every other tag. It does nothing unless Analytics is granted.
+  applySiteAnalytics(SITE_GA4, consent);
   // Analytics, Functional and Social have no active third-party scripts on
   // this site yet; they are reserved so the choice is recorded for future use.
 }

@@ -15,7 +15,8 @@ import { applySiteAnalytics } from "./siteAnalytics";
 const SITE_GA4 = "G-MNCV0GHVXS";
 
 const GOOGLE_ADS_ID = "AW-17574539899";
-const META_PIXEL_ID = "2958011011058625";
+// The second ID is Caroline Jones's own pixel (added 2026-12-19).
+const META_PIXEL_IDS = ["2958011011058625", "1963938668295937"];
 const TIKTOK_PIXEL_ID = "D6343JRC77U5AUBMND90";
 
 // First-party cookies the advertising tags set on this domain. Cleared when
@@ -90,7 +91,7 @@ function loadMetaPixel(w: TagWindow) {
     addScript("cj-meta-pixel", "https://connect.facebook.net/en_US/fbevents.js");
   }
   w.fbq("consent", "grant");
-  w.fbq("init", META_PIXEL_ID);
+  for (const id of META_PIXEL_IDS) w.fbq("init", id);
   w.fbq("track", "PageView");
 }
 
